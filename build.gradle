@@ -1,0 +1,39 @@
+plugins {
+    id 'org.springframework.boot' version '3.2.0'
+    id 'io.spring.dependency-management' version '1.1.3'
+    id 'java'
+}
+
+
+group = 'com.tuempresa'
+version = '0.0.1-SNAPSHOT'
+
+repositories {
+    // Use Maven Central for resolving dependencies.
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'  // incluye Spring MVC, Jackson, Tomcat embebido 
+    implementation 'org.springframework.boot:spring-boot-starter-validation' // Bean Validation (JSR-380)
+    // Spring Boot Starter para JPA (Hibernate + Spring Data)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Spring Boot Starter para Seguridad (Spring Security)
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // Driver de base de datos, por ejemplo para PostgreSQL
+    //runtimeOnly 'org.postgresql:postgresql'
+    runtimeOnly 'com.h2database:h2'
+    
+    // Lombok (opcional pero recomendado para DTOs y entidades)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+}
+
+// Apply a specific Java toolchain to ease working on different environments.
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
